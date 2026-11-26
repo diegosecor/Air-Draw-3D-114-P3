@@ -1,0 +1,466 @@
+:root {
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  --accent: #ff6a1f; /* the interface colour: fixed, whatever palette the scene uses */
+  --line: rgba(255, 255, 255, 0.25);
+  --text: rgba(255, 255, 255, 0.85);
+  /* Solid panel background, so filters (ASCII, pixel, glow) never show through the menu. */
+  --panel: #0b0b0e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#scene,
+#annotations {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#annotations {
+  pointer-events: none; /* let mouse drags reach the 3D canvas for orbiting */
+}
+
+/* Small mirrored preview so you can see yourself. */
+#webcam {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  width: 200px;
+  border: 1px solid var(--line);
+  opacity: 0.5;
+  filter: grayscale(1) contrast(1.2);
+  pointer-events: none;
+}
+
+/* The live webcam is shown like a mirror; a loaded video is shown as recorded. */
+#webcam.mirrored {
+  transform: scaleX(-1);
+}
+
+/* Keep the bottom notice above the video timeline. */
+body.has-timeline #notice {
+  bottom: 110px;
+}
+
+#hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+#hud .title {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#status {
+  margin-top: 6px;
+  color: #fff;
+}
+
+#diag {
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+#help {
+  margin-top: 6px;
+  max-width: 420px;
+  opacity: 0.55;
+}
+
+kbd {
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* --- Feedback in the middle of the screen --- */
+
+#toast {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 22px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #000;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+#notice {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* --- Menu --- */
+
+#menu {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: min(260px, calc(100vw - 32px)); /* never wider than a narrow window */
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.menu-top {
+  display: flex;
+  gap: 6px;
+}
+
+/* Menu buttons sit on the solid panel colour too, never on the scene. */
+#menu button,
+#timeline button {
+  background: var(--panel);
+}
+
+#draw-toggle {
+  flex: 1;
+  font-weight: 700;
+}
+
+#draw-toggle.active,
+#gravity-toggle.active {
+  color: #000;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#gravity-toggle {
+  font-weight: 700;
+}
+
+#menu-body {
+  margin-top: 6px;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  max-height: calc(100vh - 80px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 2px 8px;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+details:not([open]) summary {
+  margin-bottom: 0;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.group + .group {
+  margin-top: 8px;
+}
+
+.group-title {
+  margin-bottom: 3px;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.group .options + .options {
+  margin-top: 4px;
+}
+
+label {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.slider input {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider output {
+  min-width: 2.5em;
+  text-align: right;
+}
+
+/* Colour palettes: each option shows its gradient. */
+.swatches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.swatch::before {
+  content: '';
+  width: 26px;
+  height: 10px;
+  background: linear-gradient(90deg, var(--from), var(--to));
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.swatch:has(input:checked) {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.swatch:has(input:focus-visible) {
+  outline: 1px solid #fff;
+}
+
+.readout {
+  opacity: 0.8;
+}
+
+.buttons {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+/* Camera moves: a grid of buttons; the one playing is lit. */
+.shot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+#menu .shot-grid button.active {
+  color: #000;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.hint {
+  margin: 6px 0 0;
+  opacity: 0.6;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.hint:empty {
+  display: none;
+}
+
+button {
+  padding: 5px 8px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#clear {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.spaced {
+  margin-top: 8px;
+}
+
+/* --- Video timeline --- */
+
+#timeline {
+  position: fixed;
+  left: 232px; /* clear of the camera preview */
+  right: 292px; /* clear of the menu */
+  bottom: 16px;
+  padding: 8px 10px;
+  font-size: 11px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+/* Narrow windows: the timeline takes the full width and the camera preview moves above it. */
+@media (max-width: 900px) {
+  #timeline {
+    left: 16px;
+    right: 16px;
+  }
+
+  body.has-timeline #webcam {
+    bottom: 120px;
+    width: 140px;
+  }
+
+  #tl-peak {
+    min-width: 0;
+  }
+}
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-chart-row {
+  margin-top: 6px;
+}
+
+#tl-play {
+  width: 34px;
+}
+
+#tl-time {
+  min-width: 82px;
+}
+
+#tl-scrub {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+#tl-speed {
+  font: inherit;
+  color: var(--text);
+  background: #000;
+  border: 1px solid var(--line);
+}
+
+.tl-label {
+  opacity: 0.6;
+}
+
+#tl-chart {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+
+#tl-peak {
+  min-width: 150px;
+  text-align: right;
+  color: var(--accent);
+}
+
+/* --- Start overlay --- */
+
+.start-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+#start-video {
+  padding: 10px 20px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+#overlay h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+#start {
+  padding: 10px 28px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #000;
+  background: var(--accent);
+  border: none;
+}
+
+#start:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+#error {
+  max-width: 420px;
+  color: #ff8a8a;
+}

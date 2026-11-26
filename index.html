@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air Draw 3D</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <canvas id="annotations"></canvas>
+    <video id="webcam" autoplay playsinline muted></video>
+
+    <div id="hud">
+      <div class="title">AIR DRAW 3D</div>
+      <div>TRACKED POINT CLOUD STUDY</div>
+      <div id="stats">STROKES 0 · ELEMENTS 0</div>
+      <div id="status">PRESS START TO BEGIN</div>
+      <div id="diag"></div>
+      <div id="help">
+        <kbd>SPACE</kbd> DRAW ON/OFF · <kbd>G</kbd> GRAVITY · <kbd>C</kbd> CLEAR · <kbd>[</kbd><kbd>]</kbd> FILTER SIZE ·
+        <kbd>M</kbd> MENU · <kbd>1</kbd>–<kbd>8</kbd> CAMERA MOVES · <kbd>ESC</kbd> STOP MOVE · DRAG TO ORBIT · SCROLL TO
+        ZOOM
+      </div>
+    </div>
+
+    <div id="toast" role="status" hidden></div>
+    <div id="notice" role="status"></div>
+
+    <aside id="menu">
+      <div class="menu-top">
+        <button id="draw-toggle" type="button" aria-pressed="false">DRAW: OFF</button>
+        <button id="gravity-toggle" type="button" aria-pressed="false" title="Make everything fall to the floor (G)">
+          GRAVITY
+        </button>
+        <button id="menu-toggle" type="button" aria-expanded="true" aria-controls="menu-body">MENU</button>
+      </div>
+
+      <div id="menu-body">
+        <details open>
+          <summary>1 · Tracking</summary>
+          <div class="buttons">
+            <button id="use-camera" type="button">Camera</button>
+            <button id="load-video" type="button">Load video…</button>
+          </div>
+          <div id="source-options" class="options"></div>
+          <p id="tracking-hint" class="hint"></p>
+        </details>
+
+        <details open>
+          <summary>2 · Draw with</summary>
+          <div id="hands-group" class="group">
+            <div class="group-title">Hands</div>
+            <div id="hand-side-options" class="options"></div>
+            <div id="hands-point-options" class="options"></div>
+          </div>
+          <div id="face-group" class="group">
+            <div class="group-title">Face</div>
+            <div id="face-point-options" class="options"></div>
+          </div>
+          <div id="body-group" class="group">
+            <div class="group-title">Full body</div>
+            <div id="body-point-options" class="options"></div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>3 · Brush</summary>
+          <div id="brush-options" class="options"></div>
+          <label class="slider">
+            Size <input id="brush-size" type="range" /> <output id="brush-size-value"></output>
+          </label>
+        </details>
+
+        <details open>
+          <summary>4 · Depth &amp; time</summary>
+          <div class="group-title">Depth from</div>
+          <div id="depth-from-options" class="options"></div>
+          <div class="group-title spaced">Time flow</div>
+          <div id="flow-options" class="options"></div>
+          <label id="flow-speed-row" class="slider">
+            Speed <input id="flow-speed" type="range" /> <output id="flow-speed-value"></output>
+          </label>
+          <div id="echo-options" class="options spaced"></div>
+          <p class="hint">
+            Time flow drifts the drawing as you move, so the movement itself becomes a 3D shape. Echo leaves copies of the
+            whole skeleton.
+          </p>
+        </details>
+
+        <details open>
+          <summary>5 · Color</summary>
+          <div id="palette-options" class="swatches"></div>
+        </details>
+
+        <details>
+          <summary>6 · Filter</summary>
+          <div id="filter-options" class="options"></div>
+          <label id="filter-size-row" class="slider">
+            Size <input id="filter-size" type="range" /> <output id="filter-size-value"></output>
+          </label>
+        </details>
+
+        <details>
+          <summary>7 · View</summary>
+          <div id="view-options" class="options"></div>
+        </details>
+
+        <details open>
+          <summary>8 · Camera</summary>
+          <div class="group-title">Moves</div>
+          <div id="shot-options" class="shot-grid"></div>
+          <div class="group-title spaced">Lens</div>
+          <div id="lens-options" class="options"></div>
+          <div id="handheld-options" class="options spaced"></div>
+          <div class="buttons">
+            <button id="camera-reset" type="button">Reset view</button>
+          </div>
+          <p class="hint">
+            Each move plays once from where the camera is; drag or press Esc to stop it. A new lens keeps the drawing the
+            same size and changes the perspective: wide stretches depth, tele flattens it.
+          </p>
+        </details>
+
+        <details>
+          <summary>9 · Depth calibration</summary>
+          <div id="palm-readout" class="readout">palm —</div>
+          <div id="calibration-readout" class="readout"></div>
+          <div class="buttons">
+            <button id="calibrate-near" type="button">Set near</button>
+            <button id="calibrate-far" type="button">Set far</button>
+            <button id="calibrate-reset" type="button">Auto</button>
+          </div>
+          <p id="calibration-hint" class="hint">
+            Depth is learned automatically: move closer and farther once. For a fixed range, hold your hand close and
+            press Set near, then far away and press Set far.
+          </p>
+        </details>
+
+        <button id="clear" type="button">Clear drawing</button>
+      </div>
+    </aside>
+
+    <div id="overlay">
+      <h1>AIR DRAW 3D</h1>
+      <p>
+        Draw in 3D with your hands, face or whole body, live or from a video. Your camera and videos never leave this
+        browser tab.
+      </p>
+      <div class="start-buttons">
+        <button id="start" type="button">Start camera</button>
+        <button id="start-video" type="button">Use a video file</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </div>
+
+    <!-- Only shown while a loaded video is playing. -->
+    <section id="timeline" hidden>
+      <div class="tl-row">
+        <button id="tl-play" type="button" aria-label="Play or pause">❚❚</button>
+        <span id="tl-time">0:00 / 0:00</span>
+        <input id="tl-scrub" type="range" min="0" max="1000" value="0" aria-label="Video position" />
+        <select id="tl-speed" aria-label="Playback speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+      <div class="tl-row tl-chart-row">
+        <span class="tl-label">MOTION</span>
+        <canvas id="tl-chart"></canvas>
+        <span id="tl-peak"></span>
+      </div>
+    </section>
+
+    <input id="video-file" type="file" accept="video/*" hidden />
+
+    <script type="module" src="./src/main.js"></script>
+    <script>
+      // If the app's JavaScript never loads (for example the page was opened
+      // as a file, or the source folder was published without `npm run build`),
+      // the Start button would silently do nothing. Say so instead.
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          if (window.__airDrawReady) return;
+          const error = document.getElementById('error');
+          error.textContent =
+            'The app could not load. Run it with "npm run dev", or publish the built "dist" folder (npm run build).';
+          error.hidden = false;
+          document.getElementById('start').disabled = true;
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
