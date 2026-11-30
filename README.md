@@ -97,6 +97,7 @@ The camera only works on `https://` pages or on `localhost`, so open the address
 | `M` | Show / hide the menu |
 | `1` – `8` | Camera moves: Orbit 360, Push in, Reveal, Crane up, Flyby, Spiral, Vertigo, Crash zoom |
 | `Esc` | Stop a camera move |
+| Pinch (thumb + index) | That hand draws while the fingers touch, even with drawing off |
 | Drag / scroll | Orbit / zoom the 3D view |
 
 When a video is loaded, a timeline at the bottom gives play/pause, scrubbing, playback speed and a motion chart (how fast the tracked point moves along the video).
@@ -134,12 +135,12 @@ When a video is loaded, a timeline at the bottom gives play/pause, scrubbing, pl
 | `src/menu.js`, `src/settings.js` | Settings panel, and saving/validating settings in `localStorage` |
 | `src/hud.js` | Labels, leader lines and the near/far depth gauge drawn over the scene |
 | `src/timeline.js`, `src/motion.js` | Video timeline and motion chart |
-| `src/gestures.js` | Pinch gesture detection |
+| `src/gestures.js` | Pinch gesture: fingertip gap divided by hand size, so it works near or far |
 | `src/devLog.js` | Development only: mirrors app state to the dev-server terminal |
 
 ### Tests and CI
 
-- 130 unit tests (Vitest) in `tests/` cover the core logic: depth estimation, smoothing, landmark mapping, strokes and pens, buffer growth, gravity, palettes, settings parsing, draw sources, the motion timeline and the camera moves.
+- 135 unit tests (Vitest) in `tests/` cover the core logic: depth estimation, smoothing, landmark mapping, strokes and pens, buffer growth, gravity, palettes, settings parsing, draw sources, the motion timeline, the camera moves and the pinch gesture.
 - `.github/workflows/test.yml` runs the tests and a production build on every push.
 - `.github/workflows/deploy.yml` builds the app and publishes it to GitHub Pages on every push to `main`.
 
@@ -153,6 +154,6 @@ Taken from [prompt_log.md](prompt_log.md), where every prompt is recorded:
 
 - **Claude Code (AI)** wrote nearly all of `src/`, `tests/`, `index.html`, `src/style.css`, `vite.config.js` and both workflows.
 - `src/depth.js`, `src/smoothing.js`, `src/shots.js` and `src/cameraMoves.js` say in their header comment that they were written by AI at my request.
-- `src/gestures.js` (`isPinching`) was reserved for me to write.
+- `src/gestures.js` (`isPinching`) was first reserved for me; I later asked the AI to write it (prompt #88 in the log), and its header says so. Its threshold, `PINCH_THRESHOLD`, is left for me to calibrate with my own hand.
 
 The test videos used during development (sports clips from YouTube) are not included in this repository.
