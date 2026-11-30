@@ -880,3 +880,81 @@ can you do it?
 ```
 
 *AI note:* AI wrote isPinching() and pinchRatio() in src/gestures.js and tests/gestures.test.js (5 tests, 135 in total), marked as AI-written in the file header. It explained that this no longer counts as my own code, left the threshold PINCH_THRESHOLD for me to calibrate with my own hand, and updated the README and this log.
+
+### The reflection
+
+**#89 · Mon 11/30 · 1:05 PM**
+
+Prompt (translated from Spanish):
+```text
+what's still missing, tell me short as a list and what I have to do
+```
+
+*AI note:* AI checked the repository (the pinch gesture and the log were pushed) and listed the remaining steps.
+
+**#90 · Mon 11/30 · 1:08 PM**
+
+Prompt (translated from Spanish):
+```text
+tell me the questions for the reflection
+```
+
+*AI note:* AI listed the six reflection questions and the rules from the assignment PDF.
+
+**#91 · Mon 11/30 · 1:08 PM**
+
+Prompt (translated from Spanish):
+```text
+in Spanish
+```
+
+*AI note:* AI translated the six questions (only the questions) into Spanish.
+
+**#92 · Mon 11/30 · 1:12 PM**
+
+Prompt (in Spanish, left untranslated on purpose: it is my own reflection draft, and the AI must not rewrite my reflection):
+```text
+este projecto lo inicie desde la idea de hacer algo con mediapipe, queria que fuera para generacion grafica visual de alta calidad,
+tome esta decision por que me parecia algo interesante que yo podria usar y que puedo aprender como conseguir un nivel de acabados en mis projectos
+lo que cambio respecto 113 es que ahroa fui mas claro y mas directo desde el inicio y escribi y le di referentes de todo lo que queria. con mucho mas detalle ademas le pedi preguntas siempre que senti que no estaba algo claro en la conversacion y le trate de mostrar el final con referencias.
+me parece increible que hiciera esto en tan pco tiempo si siento una mejoria en los tiempos de realizacio.
+creo que si tubiera mas tiempo le agregaria mas filtros de visualizacion, y arreglaria algunos errores
+```
+
+*AI note:* My first draft of the reflection. AI did not edit, translate or outline it, because the assignment forbids AI help on the reflection; it only said which questions the draft already answered and how many words it had.
+
+**#93 · Mon 11/30 · 1:15 PM**
+
+Prompt (in Spanish, left untranslated on purpose: it is my own reflection draft, and the AI must not rewrite my reflection):
+```text
+deme el texto completo pero sumale esto
+lo fui construyendo poco a poco arme primero al interfaz y poco a poco le agrege mas filtros y ideas geometricas 
+use claude 5.5 opus siento que es el que mas me ha gustado en esta clase pude testear distintos modelos,
+los errores fue mas en entendimiento de profundidad del video que le ponia , toco calibrr mucho ams media pipe
+```
+
+*AI note:* I asked the AI to put my two drafts together. It joined them word for word, in the order I wrote them, without fixing, translating or reordering anything.
+
+**#94 · Mon 11/30 · 1:17 PM**
+
+Prompt (written in English):
+```text
+I started this project with the idea of creating something using MediaPipe, aiming for high-quality visual graphic generation. I made this decision because I thought it would be a compelling tool I could actually use, and a great way to learn how to achieve a more polished finish in my projects.
+
+Compared to my previous project (113), the main difference this time was being much clearer and more direct right from the start. I wrote out everything I wanted in much greater detail and provided clear references. Whenever something in the conversation felt unclear, I actively asked follow-up questions and used visual references to show what I envisioned for the final result.
+
+I built the project step-by-step—first putting together the interface, and then gradually adding more filters and geometric concepts. For development, I used Claude 5.5 Opus; after testing several models throughout this class, it is definitely the one I have enjoyed the most.
+
+The main technical issues revolved around how the system understood depth in the video inputs, which meant I had to spend a lot of time calibrating MediaPipe. Even so, it feels incredible to have built this in such a short amount of time, and I definitely notice an improvement in my workflow speed. If I had more time, I would fix those remaining bugs and add even more visualization filters.
+```
+
+*AI note:* The English version of my reflection, which I brought into the chat. AI did not change it; it pointed out which questions were still thin, the word count and the model's exact name, and reminded me that AI may not translate or polish the reflection.
+
+**#95 · Mon 11/30 · 1:17 PM**
+
+Prompt (translated from Spanish):
+```text
+it's fine, work with that
+```
+
+*AI note:* AI saved my English text, unchanged, as REFLECTION.md and updated this log.
