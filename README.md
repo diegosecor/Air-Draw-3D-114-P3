@@ -44,10 +44,8 @@ I used AI to help write the Three.js rendering logic, connect MediaPipe tracking
 
 | | |
 |---|---|
-| ![Skeleton echo: repeated body positions form a motion trail](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/05_eco_del_esqueleto.gif) | ![Gravity: strokes fall and accumulate on the ground plane](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/02_gravedad.gif) |
-| **Skeleton echo** · repeated body positions form a motion trail | **Gravity** · strokes fall and accumulate on the ground plane |
-| ![Vertigo: a cinematic lens move through the drawing](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/03_movimiento_vertigo.gif) | ![Glow, pixel and ASCII filters](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/04_filtros_glow_pixel_ascii.gif) |
-| **Vertigo** · a cinematic lens move through the drawing | **Filters** · glow, pixel and ASCII |
+| ![Skeleton echo: repeated body positions form a motion trail](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/05_eco_del_esqueleto.gif) | ![Glow, pixel and ASCII filters](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/04_filtros_glow_pixel_ascii.gif) |
+| **Skeleton echo** · repeated body positions form a motion trail | **Filters** · glow, pixel and ASCII |
 | ![Simone Biles movement rendered with Aurora filaments](https://diegosecor.github.io/Images/coding-with-ai/air-draw/02_biles_filamentos_aurora.png) | ![Novak Djokovic movement rendered with an Ember geometric brush](https://diegosecor.github.io/Images/coding-with-ai/air-draw/04_djokovic_geometrico_ember.png) |
 | **Biles** · filament brush · Aurora palette | **Djokovic** · geometric brush · Ember palette |
 | ![Ronaldinho movement transformed into a spatial drawing with a 16 mm lens](https://diegosecor.github.io/Images/coding-with-ai/air-draw/00_portada_ronaldinho_lente_16mm.png) | ![Full-body skeleton tracking and depth calibration](https://diegosecor.github.io/Images/coding-with-ai/air-draw/09_seguimiento_esqueleto_y_profundidad.png) |
