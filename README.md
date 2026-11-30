@@ -10,34 +10,33 @@ Portfolio page: [diegosecor.github.io/list-project/coding-air-draw.html](https:/
 
 ---
 
-<!--
-  ✍️ The sections from here down to "AI-generated documentation" must be written by me (assignment rule).
-  Replace every line that starts with ✍️, then delete this comment.
--->
-
 ## What it does
 
-✍️ *To write myself: what Air Draw 3D is and what you can do with it, live from the webcam and from a video.*
+Air Draw 3D is an interactive Three.js and MediaPipe app that turns physical movement into 3D drawings. You can use a live webcam or pre-recorded videos to paint editable 3D shapes in space with your hands, face, or full body.
 
 ## How to use it
 
-✍️ *To write myself: how to start (camera or video), how to choose what draws (hands, face, body), how to turn drawing on, and the main controls. The full list of keys is in [Controls](#controls) below.*
+1. **Select input:** Turn on your webcam or pick one of the athlete sample videos.
+2. **Choose tracking:** Select what draws (hands, face, or body), plus your brush style and colors.
+3. **Start drawing:** Toggle the draw button on to paint in 3D, and move the camera to explore your sculpture.
 
 ## Features I'm most proud of
 
-✍️ *To write myself: 2 to 4 features and why they matter to me.*
+- **Live and video input:** Works smoothly with both a real-time camera and fast sports videos.
+- **Flexible tracking:** Easily switch between hands, face, and full-body pose tracking.
+- **Interactive 3D space:** Adjust depth, gravity, time speed, and camera angles on your strokes in real time.
 
 ## How to run it locally
 
-✍️ *To write myself: one or two sentences. The exact commands are in [Run it locally](#run-it-locally) below.*
+This is a client-side web app, so you just need a local server and browser camera permissions. Use the commands below to run it.
 
 ## Secrets
 
-✍️ *To write myself: how secrets are handled. (Facts: the app uses no API keys or passwords, see [Secrets and privacy](#secrets-and-privacy).)*
+This app runs 100% in the browser and does not use any API keys or secrets. Details are listed below.
 
 ## How I used AI
 
-✍️ *To write myself: a short summary of how I worked with AI, with citations for the code it produced (the list is in [Who wrote the code](#who-wrote-the-code)), and which parts I wrote or changed myself.*
+I used AI to help write the Three.js rendering logic, connect MediaPipe tracking to 3D space, and debug the UI in `src/`, `tests/`, `index.html`, `src/style.css` and `vite.config.js` (see [Who wrote the code](#who-wrote-the-code)). I designed the creative concept, styled the brushes and visual presets, set up the athlete test videos, and tested the app.
 
 ---
 
