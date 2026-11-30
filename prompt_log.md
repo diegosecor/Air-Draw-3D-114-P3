@@ -1,12 +1,11 @@
 # Prompt log: Air Draw 3D
 
-> **How this file was made.** I wrote my prompts to Claude Code in Spanish. Every prompt below is an English translation made by Claude Code from my session transcript, kept as close to what I wrote as possible, informal wording included. The short *AI note* under each prompt was also written by Claude Code, so both are AI-generated text. The original Spanish prompts are kept in my Claude Code session transcript. Sections marked ✍️ are mine to write.
+> **How this file was made.** I wrote my prompts to Claude Code in Spanish. Unless marked otherwise, every prompt below is an English translation made by Claude Code from my session transcript, kept as close to what I wrote as possible, informal wording included. The short *AI note* under each prompt was also written by Claude Code, so both are AI-generated text. The original Spanish prompts are kept in my Claude Code session transcript. Sections marked ✍️ are mine to write.
+
 
 ## ✍️ To complete myself
 
 - [x] Why I chose 3D air drawing over the ABB robot idea. I dropped the robot idea because I felt I needed a robot next to me to test it, and I don't have one. _(My words, translated from Spanish by the AI; prompt #96.)_
-- [ ] The code I wrote or substantially modified myself (file, function, what and why).
-- [ ] Time spent per working session.
 - [x] Any other tool I used that is not listed below. None: every tool I used is in the table below. _(My answer, translated from Spanish by the AI; prompt #97.)_
 
 ## Tools and models
@@ -22,13 +21,13 @@
 | ffmpeg (through the imageio-ffmpeg Python package) | Trimming the test videos; building the portfolio GIFs and the demo video |
 | GitHub, GitHub Actions and GitHub Pages | Repository, tests on every push and the published app (I made every commit and push myself) |
 
+
 ## Who wrote what
 
 - **AI (Claude Code):** nearly all of `src/`, `tests/`, `index.html`, `src/style.css`, `vite.config.js`, both workflows (`test.yml`, `deploy.yml`) and the AI-generated documentation part of `README.md`. `src/shots.js` and `src/cameraMoves.js` (camera moves, prompt #51) also say in their header that AI wrote them.
 - **Offered to me, then delegated to the AI on purpose:** `estimateDepth` and the automatic depth in `src/depth.js` (prompt #6) and the One Euro filter in `src/smoothing.js` (prompt #32). Both file headers say they were written by AI.
 - **`isPinching()` in `src/gestures.js`:** reserved for me at first; I later asked the AI to write it (prompt #88). Its header says so; the threshold `PINCH_THRESHOLD` is left for me to calibrate.
 - **Written by me:** the six sections at the top of `README.md` (prompt #78).
-- ✍️ **Code written or substantially modified by me:** _(to fill in)_
 
 ## Development log
 
@@ -38,7 +37,6 @@ Times are US Eastern. One long Claude Code session, from Sun Nov 22 to Mon Nov 3
 
 **#1 · Sun 11/22 · 1:13 PM**
 
-Prompt (translated from Spanish):
 ```text
 WHAT DO I HAVE TO DO?
 ```
@@ -47,7 +45,6 @@ WHAT DO I HAVE TO DO?
 
 **#2 · Sun 11/22 · 1:18 PM**
 
-Prompt (translated from Spanish):
 ```text
 I already have an idea: I want to do something with MediaPipe + recognition. It could be a game that tracks your hands so they draw things in three dimensions, with ASCII art and visual filters. That's one idea. The other idea is to do something with ABB 120 robots where, through MediaPipe recognition, it can do something or move it. What do you think?
 ```
@@ -56,7 +53,6 @@ I already have an idea: I want to do something with MediaPipe + recognition. It 
 
 **#3 · Sun 11/22 · 1:21 PM**
 
-Prompt (translated from Spanish):
 ```text
 Yes, 3D drawing
 ```
@@ -67,7 +63,6 @@ Yes, 3D drawing
 
 **#4 · Sun 11/22 · 1:36 PM**
 
-Prompt (translated from Spanish):
 ```text
 I'm going to do the push and commit and everything
 but the app is 2D, I want it to be something 3D, I want it to be something like this https://threejs.org/examples/webgl_postprocessing_pixel.html
@@ -77,7 +72,6 @@ but the app is 2D, I want it to be something 3D, I want it to be something like 
 
 **#5 · Sun 11/22 · 1:44 PM**
 
-Prompt (translated from Spanish):
 ```text
 but my hand only draws in 2D and not 3D
 ```
@@ -86,7 +80,6 @@ but my hand only draws in 2D and not 3D
 
 **#6 · Sun 11/22 · 1:44 PM**
 
-Prompt (translated from Spanish):
 ```text
 You write it
 ```
@@ -95,7 +88,6 @@ You write it
 
 **#7 · Sun 11/22 · 1:48 PM**
 
-Prompt (translated from Spanish):
 ```text
 it doesn't understand the hand in three dimensions, and what I'd like is a menu that lets me turn on different hands or choose which fingers it lets me use
 ```
@@ -104,7 +96,6 @@ it doesn't understand the hand in three dimensions, and what I'd like is a menu 
 
 **#8 · Sun 11/22 · 1:50 PM** · *sent while the AI was still working*
 
-Prompt (translated from Spanish):
 ```text
 https://www.instagram.com/p/DgB2r1oBEVM/ I want it to look graphically something like this
 ```
@@ -113,7 +104,6 @@ https://www.instagram.com/p/DgB2r1oBEVM/ I want it to look graphically something
 
 **#9 · Sun 11/22 · 2:11 PM**
 
-Prompt (translated from Spanish):
 ```text
 ufff awesome, but I want you to generate lines for me, or to be able to generate, like, a menu that lets me turn on what I want, and also another ASCII filter with that same aesthetic and colors in that style, and something to select different colors. I want the main one to stay like this, but I also added these geometric references for you, but add a menu that lets me see more options,
 
@@ -126,7 +116,6 @@ _(attached 2 images)_
 
 **#10 · Sun 11/22 · 2:24 PM**
 
-Prompt (translated from Spanish):
 ```text
 but keep this kind of generation and the colors you showed me as they are, and I don't know what's happening but it isn't drawing for me
 ```
@@ -138,7 +127,6 @@ _(attached 1 image)_
 
 **#11 · Sun 11/22 · 2:29 PM**
 
-Prompt (translated from Spanish):
 ```text
 I don't know why I'm not drawing
 ```
@@ -147,7 +135,6 @@ I don't know why I'm not drawing
 
 **#12 · Sun 11/22 · 2:34 PM**
 
-Prompt (translated from Spanish):
 ```text
 I press space but it doesn't draw
 ```
@@ -156,28 +143,24 @@ I press space but it doesn't draw
 
 **#13 · Sun 11/22 · 2:36 PM**
 
-Prompt (translated from Spanish):
 ```text
 Yes, check Chrome
 ```
 
 **#14 · Sun 11/22 · 2:36 PM**
 
-Prompt (translated from Spanish):
 ```text
 I already connected Chrome
 ```
 
 **#15 · Sun 11/22 · 2:37 PM**
 
-Prompt (translated from Spanish):
 ```text
 Retry Chrome
 ```
 
 **#16 · Sun 11/22 · 2:37 PM**
 
-Prompt (translated from Spanish):
 ```text
 Claude's browser
 ```
@@ -186,7 +169,6 @@ Claude's browser
 
 **#17 · Sun 11/22 · 2:38 PM**
 
-Prompt (translated from Spanish):
 ```text
 it won't let me connect the camera in Claude, how do I turn it on
 ```
@@ -195,7 +177,6 @@ it won't let me connect the camera in Claude, how do I turn it on
 
 **#18 · Sun 11/22 · 2:39 PM**
 
-Prompt (translated from Spanish):
 ```text
 Done, check
 ```
@@ -204,7 +185,6 @@ Done, check
 
 **#19 · Sun 11/22 · 2:41 PM**
 
-Prompt (translated from Spanish):
 ```text
 I already tried before and it let me draw, now it doesn't, look, I have draw turned on
 ```
@@ -216,7 +196,6 @@ _(attached 1 image)_
 
 **#20 · Sun 11/22 · 2:46 PM**
 
-Prompt (translated from Spanish):
 ```text
 it looks really good, but I think I'm only drawing on one single plane, like it isn't understanding depth very well
 ```
@@ -226,7 +205,6 @@ _(attached 1 image)_
 
 **#21 · Sun 11/22 · 2:58 PM**
 
-Prompt (translated from Spanish):
 ```text
 it's really cool, but I feel the depth thing is still very confusing. Also, I think the plus would be being able to turn on a motion system that tracks my body, or that I can add a video, analyze it and see the timeline of the movement while the generation moves upward or to the side
 ```
@@ -237,7 +215,6 @@ it's really cool, but I feel the depth thing is still very confusing. Also, I th
 
 **#22 · Sun 11/22 · 4:59 PM**
 
-Prompt (translated from Spanish):
 ```text
 run the program
 
@@ -248,7 +225,6 @@ don't upload it and don't ask me to upload it, I'm going to do it myself
 
 **#23 · Sun 11/22 · 5:06 PM**
 
-Prompt (translated from Spanish):
 ```text
 YOU CHANGE THE LOOK OF THE WHOLE MENU WHEN I SELECT A FILTER. KEEP THE MENU FIXED LIKE THE FIRST ONE IN ALL THE VIEWS
 ```
@@ -257,7 +233,6 @@ YOU CHANGE THE LOOK OF THE WHOLE MENU WHEN I SELECT A FILTER. KEEP THE MENU FIXE
 
 **#24 · Sun 11/22 · 5:06 PM** · *sent while the AI was still working*
 
-Prompt (translated from Spanish):
 ```text
 Give me more ideas: what else can I do? or improve. Give the code a full review
 ```
@@ -266,7 +241,6 @@ Give me more ideas: what else can I do? or improve. Give the code a full review
 
 **#25 · Sun 11/22 · 5:08 PM**
 
-Prompt (translated from Spanish):
 ```text
 Yes, fix them
 ```
@@ -275,7 +249,6 @@ Yes, fix them
 
 **#26 · Sun 11/22 · 5:49 PM**
 
-Prompt (translated from Spanish):
 ```text
 run it again, it's not working
 ```
@@ -293,7 +266,6 @@ Try again
 
 **#28 · Sun 11/22 · 7:26 PM**
 
-Prompt (translated from Spanish):
 ```text
 teach me how to run the app
 ```
@@ -304,7 +276,6 @@ teach me how to run the app
 
 **#29 · Sun 11/22 · 7:35 PM**
 
-Prompt (translated from Spanish):
 ```text
 @"C:\Users\diego\OneDrive\Desktop\6539124-hd_1920_1080_25fps.mp4"
 there's a problem, look: I loaded this video and it gets confused with the depth, it jumps
@@ -314,7 +285,6 @@ there's a problem, look: I loaded this video and it gets confused with the depth
 
 **#30 · Sun 11/22 · 7:45 PM**
 
-Prompt (translated from Spanish):
 ```text
 did you fix it?
 ```
@@ -323,7 +293,6 @@ did you fix it?
 
 **#31 · Sun 11/22 · 7:49 PM**
 
-Prompt (translated from Spanish):
 ```text
 it improved but it still moves weirdly
 ```
@@ -332,7 +301,6 @@ it improved but it still moves weirdly
 
 **#32 · Sun 11/22 · 7:51 PM**
 
-Prompt (translated from Spanish):
 ```text
 You write it
 ```
@@ -341,7 +309,6 @@ You write it
 
 **#33 · Sun 11/22 · 8:49 PM**
 
-Prompt (translated from Spanish):
 ```text
 Check for problems, I want everything to be perfect
 ```
@@ -350,7 +317,6 @@ Check for problems, I want everything to be perfect
 
 **#34 · Sun 11/22 · 9:05 PM**
 
-Prompt (translated from Spanish):
 ```text
 https://www.youtube.com/watch?v=lQvDAsBZLUY
 can you download this video into the same folder
@@ -360,7 +326,6 @@ can you download this video into the same folder
 
 **#35 · Sun 11/22 · 9:22 PM**
 
-Prompt (translated from Spanish):
 ```text
 @"C:\Users\diego\OneDrive\Desktop\YTSave.to_YouTube_Media_lQvDAsBZLUY_Payton-Pritchard-s-Stationary-Ball-Handling-Routine_002_720p.mp4"
 I loaded this video and it moves a lot, and the person has their feet still
@@ -370,7 +335,6 @@ I loaded this video and it moves a lot, and the person has their feet still
 
 **#36 · Sun 11/22 · 9:34 PM**
 
-Prompt (translated from Spanish):
 ```text
 still wrong, like it doesn't understand the body's depth
 ```
@@ -381,7 +345,6 @@ still wrong, like it doesn't understand the body's depth
 
 **#37 · Mon 11/23 · 11:40 AM**
 
-Prompt (translated from Spanish):
 ```text
 I love it. I want a button that turns on gravity so all the floating points fall to the floor
 ```
@@ -390,7 +353,6 @@ I love it. I want a button that turns on gravity so all the floating points fall
 
 **#38 · Mon 11/23 · 1:33 PM**
 
-Prompt (translated from Spanish):
 ```text
 show me the prompt log
 ```
@@ -399,7 +361,6 @@ show me the prompt log
 
 **#39 · Mon 11/23 · 1:42 PM**
 
-Prompt (translated from Spanish):
 ```text
 but it has to be all in English
 ```
@@ -408,7 +369,6 @@ but it has to be all in English
 
 **#40 · Mon 11/23 · 1:45 PM**
 
-Prompt (translated from Spanish):
 ```text
 English only
 ```
@@ -419,7 +379,6 @@ English only
 
 **#41 · Mon 11/23 · 6:24 PM**
 
-Prompt (translated from Spanish):
 ```text
 can you help me find a video similar to the payton pritchar pritchard one, it can be other sports like maradona warming up or a video of curry warming up but without cuts, alone in the room, and give me the link
 ```
@@ -428,7 +387,6 @@ can you help me find a video similar to the payton pritchar pritchard one, it ca
 
 **#42 · Mon 11/23 · 7:47 PM**
 
-Prompt (translated from Spanish):
 ```text
 I want videos of famous people like curry or maradona, but I never asked you to look for videos somewhere else, give me ideas of which athletes have videos where you only see them warming up or training
 ```
@@ -437,7 +395,6 @@ I want videos of famous people like curry or maradona, but I never asked you to 
 
 **#43 · Mon 11/23 · 7:48 PM**
 
-Prompt (translated from Spanish):
 ```text
 give me one of nadal, one of floyd mayweather, one of simone biles, which one of messi? would it be good
 ```
@@ -446,7 +403,6 @@ give me one of nadal, one of floyd mayweather, one of simone biles, which one of
 
 **#44 · Mon 11/23 · 8:22 PM**
 
-Prompt (translated from Spanish):
 ```text
 give me one of messi in better quality
 ```
@@ -455,7 +411,6 @@ give me one of messi in better quality
 
 **#45 · Mon 11/23 · 8:26 PM**
 
-Prompt (translated from Spanish):
 ```text
 GIVE ME ONE OF RONALDINHO AND A BETTER ONE OF TENNIS
 ```
@@ -466,7 +421,6 @@ GIVE ME ONE OF RONALDINHO AND A BETTER ONE OF TENNIS
 
 **#46 · Mon 11/23 · 10:17 PM**
 
-Prompt (translated from Spanish):
 ```text
 ok give me the link
 ```
@@ -475,14 +429,12 @@ ok give me the link
 
 **#47 · Mon 11/23 · 10:17 PM** · *sent while the AI was still working*
 
-Prompt (translated from Spanish):
 ```text
 of the project
 ```
 
 **#48 · Mon 11/23 · 10:27 PM**
 
-Prompt (translated from Spanish):
 ```text
 the points fall to the floor and they're bouncing super high, I'd rather they stay on the floor
 ```
@@ -491,7 +443,6 @@ the points fall to the floor and they're bouncing super high, I'd rather they st
 
 **#49 · Mon 11/23 · 10:28 PM**
 
-Prompt (translated from Spanish):
 ```text
 it's that I had the upward movement turned on
 ```
@@ -500,7 +451,6 @@ it's that I had the upward movement turned on
 
 **#50 · Mon 11/23 · 10:30 PM**
 
-Prompt (translated from Spanish):
 ```text
 I have a folder with videos but several videos have moments where you can't see the athlete's full body, can you cut those parts out and leave it
 ```
@@ -511,7 +461,6 @@ I have a folder with videos but several videos have moments where you can't see 
 
 **#51 · Tue 11/24 · 12:30 AM**
 
-Prompt (translated from Spanish):
 ```text
 can you generate a section with cool preset camera moves and lens changes
 ```
@@ -522,7 +471,6 @@ can you generate a section with cool preset camera moves and lens changes
 
 **#52 · Tue 11/24 · 12:53 AM**
 
-Prompt (translated from Spanish):
 ```text
 tell me what else we can do to fully complete the assignment?
 ```
@@ -531,7 +479,6 @@ tell me what else we can do to fully complete the assignment?
 
 **#53 · Tue 11/24 · 12:56 AM**
 
-Prompt (translated from Spanish):
 ```text
 I'll do all of that later, give me ideas for the app
 ```
@@ -540,7 +487,6 @@ I'll do all of that later, give me ideas for the app
 
 **#54 · Tue 11/24 · 2:19 PM**
 
-Prompt (translated from Spanish):
 ```text
 RUN IT first, I just got back
 ```
@@ -551,7 +497,6 @@ RUN IT first, I just got back
 
 **#55 · Tue 11/24 · 10:05 PM**
 
-Prompt (translated from Spanish):
 ```text
 I have some videos in the folder, I want you to generate some interesting images for the portfolio of this project, you can take different screenshots in normal quality with different images and features of the page
 ```
@@ -560,7 +505,6 @@ I have some videos in the folder, I want you to generate some interesting images
 
 **#56 · Tue 11/24 · 10:21 PM**
 
-Prompt (translated from Spanish):
 ```text
 I like it but I also like seeing the whole interface, think it through first so they look more cinematic and better quality
 ```
@@ -569,7 +513,6 @@ I like it but I also like seeing the whole interface, think it through first so 
 
 **#57 · Tue 11/24 · 10:30 PM**
 
-Prompt (translated from Spanish):
 ```text
 make me some gifs instead
 ```
@@ -578,7 +521,6 @@ make me some gifs instead
 
 **#58 · Wed 11/25 · 7:28 PM**
 
-Prompt (translated from Spanish):
 ```text
 WHAT GRADE DO YOU GIVE THIS PROJECT?
 ```
@@ -589,7 +531,6 @@ WHAT GRADE DO YOU GIVE THIS PROJECT?
 
 **#59 · Wed 11/25 · 7:33 PM**
 
-Prompt (translated from Spanish):
 ```text
 I already have a repo https://github.com/diegosecor/Air-Draw-3D-114-P3
 but first tell me what to do
@@ -599,7 +540,6 @@ but first tell me what to do
 
 **#60 · Wed 11/25 · 7:38 PM**
 
-Prompt (translated from Spanish):
 ```text
 run the app
 ```
@@ -608,7 +548,6 @@ run the app
 
 **#61 · Thu 11/26 · 3:06 PM**
 
-Prompt (translated from Spanish):
 ```text
 question, is this going to work online?
 ```
@@ -617,7 +556,6 @@ question, is this going to work online?
 
 **#62 · Thu 11/26 · 3:11 PM**
 
-Prompt (translated from Spanish):
 ```text
 https://github.com/diegosecor/Air-Draw-3D-114-P3 this is the repo, what's missing to submit this?
 ```
@@ -626,7 +564,6 @@ https://github.com/diegosecor/Air-Draw-3D-114-P3 this is the repo, what's missin
 
 **#63 · Thu 11/26 · 10:34 PM**
 
-Prompt (translated from Spanish):
 ```text
 tell me everything I'm missing, super well explained
 ```
@@ -635,7 +572,6 @@ tell me everything I'm missing, super well explained
 
 **#64 · Thu 11/26 · 10:37 PM**
 
-Prompt (translated from Spanish):
 ```text
 finish what you could help me with
 ```
@@ -646,7 +582,6 @@ finish what you could help me with
 
 **#65 · Sun 11/29 · 9:11 PM**
 
-Prompt (translated from Spanish):
 ```text
 @"C:\Users\diego\OneDrive\Desktop\1s MSCD\EFFECTIVE CODING WITH AI 15113\114\FINAL\Project 3 Submission Form.pdf"
 what am I missing
@@ -656,7 +591,6 @@ what am I missing
 
 **#66 · Sun 11/29 · 9:13 PM**
 
-Prompt (translated from Spanish):
 ```text
 but tell me in the order it appears in the form
 ```
@@ -665,7 +599,6 @@ but tell me in the order it appears in the form
 
 **#67 · Sun 11/29 · 9:17 PM**
 
-Prompt (translated from Spanish):
 ```text
 give me number 5
 ```
@@ -674,7 +607,6 @@ give me number 5
 
 **#68 · Sun 11/29 · 9:17 PM**
 
-Prompt (translated from Spanish):
 ```text
 give more weight to the graphic part and the live animation
 ```
@@ -683,7 +615,6 @@ give more weight to the graphic part and the live animation
 
 **#69 · Sun 11/29 · 9:18 PM**
 
-Prompt (translated from Spanish):
 ```text
 live and video
 ```
@@ -692,7 +623,6 @@ live and video
 
 **#70 · Sun 11/29 · 9:22 PM**
 
-Prompt (translated from Spanish):
 ```text
 in 11 the link doesn't work? why?
 ```
@@ -701,7 +631,6 @@ in 11 the link doesn't work? why?
 
 **#71 · Sun 11/29 · 9:27 PM**
 
-Prompt (translated from Spanish):
 ```text
 create it all yourself
 ```
@@ -710,7 +639,6 @@ create it all yourself
 
 **#72 · Sun 11/29 · 9:30 PM**
 
-Prompt (translated from Spanish):
 ```text
 https://diegosecor.github.io/list-project/coding-air-draw.html use these images from my portfolio to complete the readme
 ```
@@ -719,7 +647,6 @@ https://diegosecor.github.io/list-project/coding-air-draw.html use these images 
 
 **#73 · Sun 11/29 · 9:30 PM** · *sent while the AI was still working*
 
-Prompt (translated from Spanish):
 ```text
 and in the readme put the link to use the app
 ```
@@ -738,7 +665,6 @@ Prompt: _(a screenshot, no text)_
 
 **#76 · Sun 11/29 · 9:47 PM**
 
-Prompt (translated from Spanish):
 ```text
 done, great, and the readme?
 ```
@@ -747,7 +673,6 @@ done, great, and the readme?
 
 **#77 · Sun 11/29 · 10:14 PM**
 
-Prompt (translated from Spanish):
 ```text
 where is my spec?
 ```
@@ -756,7 +681,6 @@ where is my spec?
 
 **#78 · Sun 11/29 · 10:17 PM**
 
-Prompt (translated from Spanish):
 ```text
 I wrote this
 
@@ -786,7 +710,6 @@ I used AI to help write the Three.js rendering logic, connect MediaPipe tracking
 
 **#79 · Sun 11/29 · 10:23 PM**
 
-Prompt (translated from Spanish):
 ```text
 let's continue with the form again
 ```
@@ -797,7 +720,6 @@ let's continue with the form again
 
 **#80 · Sun 11/29 · 10:35 PM**
 
-Prompt (translated from Spanish):
 ```text
 can you help me with the video, I want you to use the pritchard video and have the pritchard video show in the bottom corner, and generate different cuts with all the filters and gravity and elevation and everything, the video can be 1:30 long but with cuts showing everything
 ```
@@ -808,7 +730,6 @@ can you help me with the video, I want you to use the pritchard video and have t
 
 **#81 · Mon 11/30 · 12:35 PM**
 
-Prompt (translated from Spanish):
 ```text
 what grade do you give me?
 ```
@@ -817,7 +738,6 @@ what grade do you give me?
 
 **#82 · Mon 11/30 · 12:38 PM**
 
-Prompt (translated from Spanish):
 ```text
 @"C:\Users\diego\OneDrive\Desktop\1s MSCD\EFFECTIVE CODING WITH AI 15113\114\FINAL\Project 3 Submission Form.pdf"
 this is how my form is going
@@ -827,7 +747,6 @@ this is how my form is going
 
 **#83 · Mon 11/30 · 12:41 PM**
 
-Prompt (translated from Spanish):
 ```text
 why do I have to write a spec?
 ```
@@ -836,7 +755,6 @@ why do I have to write a spec?
 
 **#84 · Mon 11/30 · 12:42 PM**
 
-Prompt (translated from Spanish):
 ```text
 what grade do you give me?
 ```
@@ -845,7 +763,6 @@ what grade do you give me?
 
 **#85 · Mon 11/30 · 12:44 PM**
 
-Prompt (translated from Spanish):
 ```text
 can you help me with that?
 ```
@@ -856,7 +773,6 @@ can you help me with that?
 
 **#86 · Mon 11/30 · 12:54 PM**
 
-Prompt (translated from Spanish):
 ```text
 Yes, guide me
 ```
@@ -865,7 +781,6 @@ Yes, guide me
 
 **#87 · Mon 11/30 · 12:56 PM**
 
-Prompt (translated from Spanish):
 ```text
 I don't understand
 ```
@@ -874,7 +789,6 @@ I don't understand
 
 **#88 · Mon 11/30 · 1:00 PM**
 
-Prompt (translated from Spanish):
 ```text
 can you do it?
 ```
@@ -885,7 +799,6 @@ can you do it?
 
 **#89 · Mon 11/30 · 1:05 PM**
 
-Prompt (translated from Spanish):
 ```text
 what's still missing, tell me short as a list and what I have to do
 ```
@@ -894,7 +807,6 @@ what's still missing, tell me short as a list and what I have to do
 
 **#90 · Mon 11/30 · 1:08 PM**
 
-Prompt (translated from Spanish):
 ```text
 tell me the questions for the reflection
 ```
@@ -903,7 +815,6 @@ tell me the questions for the reflection
 
 **#91 · Mon 11/30 · 1:08 PM**
 
-Prompt (translated from Spanish):
 ```text
 in Spanish
 ```
@@ -952,7 +863,6 @@ The main technical issues revolved around how the system understood depth in the
 
 **#95 · Mon 11/30 · 1:17 PM**
 
-Prompt (translated from Spanish):
 ```text
 it's fine, work with that
 ```
@@ -961,7 +871,6 @@ it's fine, work with that
 
 **#96 · Mon 11/30 · 1:20 PM**
 
-Prompt (translated from Spanish):
 ```text
 I dropped that idea because I felt I needed a robot next to me to be able to test, and I don't have one
 ```
@@ -970,7 +879,6 @@ I dropped that idea because I felt I needed a robot next to me to be able to tes
 
 **#97 · Mon 11/30 · 1:21 PM** · *sent while the AI was still working*
 
-Prompt (translated from Spanish):
 ```text
 Any other tool I used that is not listed below.
 
@@ -978,3 +886,71 @@ all the tools are on the list
 ```
 
 *AI note:* My answer to the last question of the to-complete list (other tools). AI added it there, translated.
+
+**#98 · Mon 11/30 · 1:22 PM**
+
+```text
+what else is missing?
+```
+
+*AI note:* AI checked the repository again (reflection and log pushed) and listed what was left.
+
+**#99 · Mon 11/30 · 1:23 PM**
+
+```text
+Briefly, share one thing you found challenging, or one useful AI-related suggestion or observation with your classmates
+
+give me this answer for the form
+```
+
+*AI note:* AI suggested three short English answers based on things that actually happened in this project, for me to choose from or adapt.
+
+**#100 · Mon 11/30 · 1:23 PM**
+
+```text
+Portfolio. Upload coding-air-draw.html with GitHub Desktop, from the diegosecor.github.io repo. The links to the repo aren't published yet.
+
+that's a lie
+```
+
+*AI note:* I thought the portfolio links were already online. AI checked again: they were only in my local copy, not committed; the published page and the last commit didn't have them yet. It gave me the GitHub Desktop steps.
+
+**#101 · Mon 11/30 · 1:25 PM**
+
+```text
+what grade do you give me?
+```
+
+*AI note:* AI checked everything again, found that the last deploy run failed because of a temporary GitHub artifact error (the app stayed online) and how to re-run it, and estimated 65-72.
+
+**#102 · Mon 11/30 · 1:34 PM**
+
+```text
+from 1 to 100 how much do I have
+```
+
+*AI note:* AI answered 68 as it stood, and about 78 after the remaining steps.
+
+**#103 · Mon 11/30 · 1:34 PM**
+
+```text
+I don't need those last two from the prompt log, they already told me
+```
+
+*AI note:* I decided not to answer the last two questions of the to-complete list (my own code and time per session).
+
+**#104 · Mon 11/30 · 1:35 PM**
+
+```text
+Yes, remove them
+```
+
+*AI note:* AI removed those two unanswered questions from the top of this log so it doesn't show empty boxes.
+
+**#105 · Mon 11/30 · 1:35 PM** · *sent while the AI was still working*
+
+```text
+remove everything that says Prompt (translated from Spanish):
+```
+
+*AI note:* AI removed that label from every prompt. The note at the top already says the prompts are English translations; the few exceptions (prompts written in English, my untranslated reflection drafts, screenshots) keep their own label.
