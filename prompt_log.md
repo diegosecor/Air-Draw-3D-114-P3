@@ -4,10 +4,10 @@
 
 ## ✍️ To complete myself
 
-- [ ] Why I chose 3D air drawing over the ABB robot idea.
+- [x] Why I chose 3D air drawing over the ABB robot idea. I dropped the robot idea because I felt I needed a robot next to me to test it, and I don't have one. _(My words, translated from Spanish by the AI; prompt #96.)_
 - [ ] The code I wrote or substantially modified myself (file, function, what and why).
 - [ ] Time spent per working session.
-- [ ] Any other tool I used that is not listed below.
+- [x] Any other tool I used that is not listed below. None: every tool I used is in the table below. _(My answer, translated from Spanish by the AI; prompt #97.)_
 
 ## Tools and models
 
@@ -958,3 +958,23 @@ it's fine, work with that
 ```
 
 *AI note:* AI saved my English text, unchanged, as REFLECTION.md and updated this log.
+
+**#96 · Mon 11/30 · 1:20 PM**
+
+Prompt (translated from Spanish):
+```text
+I dropped that idea because I felt I needed a robot next to me to be able to test, and I don't have one
+```
+
+*AI note:* My answer to the first question of the to-complete list at the top of this log (why not the ABB robot idea). AI added it there, translated from my Spanish.
+
+**#97 · Mon 11/30 · 1:21 PM** · *sent while the AI was still working*
+
+Prompt (translated from Spanish):
+```text
+Any other tool I used that is not listed below.
+
+all the tools are on the list
+```
+
+*AI note:* My answer to the last question of the to-complete list (other tools). AI added it there, translated.
