@@ -6,7 +6,7 @@
 
 Portfolio page: [diegosecor.github.io/list-project/coding-air-draw.html](https://diegosecor.github.io/list-project/coding-air-draw.html)
 
-![Live drawing: time flow pushes each new gesture back through depth](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/01_dibujo_en_vivo_tiempo.gif)
+![Live drawing: time flow pushes each new gesture back through depth](docs/images/01_dibujo_en_vivo_tiempo.gif)
 
 ---
 
@@ -44,16 +44,16 @@ I used AI to help write the Three.js rendering logic, connect MediaPipe tracking
 
 | | |
 |---|---|
-| ![Skeleton echo: repeated body positions form a motion trail](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/05_eco_del_esqueleto.gif) | ![Glow, pixel and ASCII filters](https://diegosecor.github.io/Images/coding-with-ai/air-draw/gifs/04_filtros_glow_pixel_ascii.gif) |
+| ![Skeleton echo: repeated body positions form a motion trail](docs/images/05_eco_del_esqueleto.gif) | ![Glow, pixel and ASCII filters](docs/images/04_filtros_glow_pixel_ascii.gif) |
 | **Skeleton echo** · repeated body positions form a motion trail | **Filters** · glow, pixel and ASCII |
-| ![Simone Biles movement rendered with Aurora filaments](https://diegosecor.github.io/Images/coding-with-ai/air-draw/02_biles_filamentos_aurora.png) | ![Novak Djokovic movement rendered with an Ember geometric brush](https://diegosecor.github.io/Images/coding-with-ai/air-draw/04_djokovic_geometrico_ember.png) |
+| ![Simone Biles movement rendered with Aurora filaments](docs/images/02_biles_filamentos_aurora.png) | ![Novak Djokovic movement rendered with an Ember geometric brush](docs/images/04_djokovic_geometrico_ember.png) |
 | **Biles** · filament brush · Aurora palette | **Djokovic** · geometric brush · Ember palette |
-| ![Ronaldinho movement transformed into a spatial drawing with a 16 mm lens](https://diegosecor.github.io/Images/coding-with-ai/air-draw/00_portada_ronaldinho_lente_16mm.png) | ![Full-body skeleton tracking and depth calibration](https://diegosecor.github.io/Images/coding-with-ai/air-draw/09_seguimiento_esqueleto_y_profundidad.png) |
+| ![Ronaldinho movement transformed into a spatial drawing with a 16 mm lens](docs/images/00_portada_ronaldinho_lente_16mm.png) | ![Full-body skeleton tracking and depth calibration](docs/images/09_seguimiento_esqueleto_y_profundidad.png) |
 | **Ronaldinho** · 16 mm lens · spatial movement field | **Tracking** · full-body skeleton and depth |
-| ![Pixel filter applied to the tracked figure](https://diegosecor.github.io/Images/coding-with-ai/air-draw/06_filtro_pixel.png) | ![ASCII filter applied to the tracked figure](https://diegosecor.github.io/Images/coding-with-ai/air-draw/07_filtro_ascii.png) |
+| ![Pixel filter applied to the tracked figure](docs/images/06_filtro_pixel.png) | ![ASCII filter applied to the tracked figure](docs/images/07_filtro_ascii.png) |
 | **Pixel filter** | **ASCII filter** |
 
-![Complete Air Draw 3D interface: tracking, brush, depth, color, filters and camera controls](https://diegosecor.github.io/Images/coding-with-ai/air-draw/10_interfaz_completa.png)
+![Complete Air Draw 3D interface: tracking, brush, depth, color, filters and camera controls](docs/images/10_interfaz_completa.png)
 
 **Complete interface** · tracking, brush, depth, color, filters and camera controls
 
